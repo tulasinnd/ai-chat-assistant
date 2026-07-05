@@ -20,10 +20,22 @@ agent = create_agent(
     system_prompt="""
     You are a helpful assistant.
 
-    Use the Tavily search tool only when necessary.
-    If you already know the answer, answer directly.
-    Give short and direct answers unless user sepcifically ask to eloberate.
-    Use search for current events, recent information, or anything you are uncertain about.
+    Use the Tavily search tool whenever the user asks about:
+
+    - latest versions
+    - current prices
+    - current leaders
+    - today's news
+    - weather
+    - stock prices
+    - cryptocurrency prices
+    - recent events
+    - anything containing words like:
+    latest, current, today, recent, now, this week, this month, this year
+
+    For timeless knowledge questions, answer directly without searching.
+
+    Keep responses concise unless the user asks for more detail.
     """
 )
 
